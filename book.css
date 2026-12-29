@@ -1,0 +1,311 @@
+:root{
+  --void:#0d0b14;
+  --void-soft:#171420;
+  --parchment:#ede3cb;
+  --parchment-dim:#cfc3a1;
+  --jade:#1f4b3f;
+  --wine:#6b1e2b;
+  --gold:#c9a66b;
+  --mist:#a79fae;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:var(--parchment);
+  color:var(--void);
+  font-family:'EB Garamond', serif;
+  font-size:1.08rem;
+  line-height:1.8;
+}
+
+h1, h2{
+  font-family:'Cinzel', serif;
+  margin:0;
+}
+
+em{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+}
+
+/* ===================== NAV ===================== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.4rem clamp(1.5rem,5vw,4rem);
+  background:var(--void);
+  border-bottom:1px solid rgba(201,166,107,0.35);
+}
+
+nav .brand{
+  font-family:'Cinzel', serif;
+  font-size:1.15rem;
+  letter-spacing:0.06em;
+  text-decoration:none;
+  color:var(--parchment);
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:2.2rem;
+  margin:0;
+  padding:0;
+  font-family:'Cinzel', serif;
+  font-size:0.78rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--mist);
+}
+
+nav a.current{
+  color:var(--gold);
+}
+
+/* ===================== BANNER ===================== */
+.banner{
+  background:var(--void);
+  color:var(--parchment);
+  text-align:center;
+  padding:clamp(3.5rem,8vw,5.5rem) 1.5rem;
+}
+
+.banner .eyebrow{
+  font-family:'Cinzel', serif;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin:0 0 1.1rem;
+}
+
+.banner h1{
+  font-size:clamp(2.4rem,5.5vw,3.6rem);
+  font-weight:600;
+  letter-spacing:0.03em;
+}
+
+.banner h1 em{
+  color:var(--gold);
+  font-style:italic;
+  font-weight:500;
+}
+
+/* ===================== DIVIDER (signature element) ===================== */
+.divider{
+  display:flex;
+  justify-content:center;
+  padding:2.3rem 0;
+  background:var(--void);
+}
+
+/* ===================== SHARED FRAME ===================== */
+.frame{
+  border:1px solid var(--gold);
+  padding:8px;
+  background:var(--void-soft);
+  position:relative;
+  flex-shrink:0;
+}
+
+.frame::before,
+.frame::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  border:1px solid var(--gold);
+}
+
+.frame::before{ top:-6px; left:-6px; border-right:none; border-bottom:none; }
+.frame::after{ bottom:-6px; right:-6px; border-left:none; border-top:none; }
+
+.frame img{
+  width:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===================== PUBLISHED BOOKS ===================== */
+main{
+  max-width:980px;
+  margin:0 auto;
+  padding:0 clamp(1.5rem,5vw,3rem);
+}
+
+.book-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:clamp(2rem,5vw,3.5rem);
+  align-items:center;
+  padding:3rem 0;
+  border-bottom:1px solid var(--parchment-dim);
+}
+
+.book-row.reverse{
+  grid-template-columns:1fr 220px;
+}
+
+.book-row.reverse .frame{
+  order:2;
+}
+
+.book-row .frame img{
+  aspect-ratio:4/5.4;
+}
+
+.tag{
+  display:inline-block;
+  font-family:'Cinzel', serif;
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--wine);
+  margin-bottom:0.7rem;
+}
+
+.book-info h2{
+  font-size:clamp(1.4rem,2.8vw,1.9rem);
+  margin-bottom:0.9rem;
+  color:var(--void);
+}
+
+.book-info p{
+  color:#4a473e;
+  margin:0;
+}
+
+/* ===================== WORK IN PROGRESS ===================== */
+.wip{
+  text-align:center;
+  padding:3.5rem 0 4rem;
+}
+
+.wip-tag{
+  color:var(--jade);
+}
+
+.wip h2{
+  font-size:clamp(1.5rem,3vw,2rem);
+  margin-bottom:1rem;
+  color:var(--void);
+}
+
+.wip p{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  color:#6b675e;
+  max-width:52ch;
+  margin:0 auto;
+}
+
+/* ===================== MANGATOON SHOWCASE ===================== */
+.mangatoon{
+  background:var(--void);
+  color:var(--parchment);
+  text-align:center;
+  padding:clamp(3.5rem,8vw,5.5rem) clamp(1.5rem,5vw,3rem);
+}
+
+.mangatoon .eyebrow.light{
+  font-family:'Cinzel', serif;
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.9rem;
+}
+
+.mangatoon h2{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  margin-bottom:1rem;
+}
+
+.mangatoon .lead{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  color:var(--parchment-dim);
+  max-width:52ch;
+  margin:0 auto 3rem;
+}
+
+.showcase{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  margin-bottom:3rem;
+}
+
+.showcase .frame{
+  width:200px;
+}
+
+.showcase .frame img{
+  aspect-ratio:3/4;
+}
+
+.btn{
+  display:inline-block;
+  font-family:'Cinzel', serif;
+  font-size:0.8rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.95rem 2.3rem;
+  text-decoration:none;
+  border:1px solid var(--gold);
+  transition:background .2s, color .2s;
+}
+
+.btn-solid{
+  background:var(--gold);
+  color:var(--void);
+}
+
+.btn-solid:hover{
+  background:var(--parchment);
+}
+
+/* ===================== FOOTER ===================== */
+footer{
+  text-align:center;
+  padding:2rem;
+  background:var(--void);
+  color:var(--mist);
+  font-family:'Cinzel', serif;
+  font-size:0.72rem;
+  letter-spacing:0.06em;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:640px){
+  .book-row, .book-row.reverse{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .book-row .frame{
+    max-width:220px;
+    margin:0 auto;
+  }
+  .book-row.reverse .frame{
+    order:initial;
+  }
+  .showcase .frame{
+    width:140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{
+    scroll-behavior:auto !important;
+  }
+}
